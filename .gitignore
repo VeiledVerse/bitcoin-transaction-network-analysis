@@ -1,0 +1,31 @@
+# __ Project reference files (not for version control) ______________________
+Plan Phase/
+
+# __ Large dataset files ______________________________________________________
+Dataset/
+
+# __ Python / Jupyter artifacts _______________________________________________
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.virtualenv/
+venv/
+.venv/
+env/
+
+# __ Graph/output exports _____________________________________________________
+*.gexf
+*.graphml
+*.pkl
+*.pickle
+
+# __ OS junk __________________________________________________________________
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# __ Editor / IDE _____________________________________________________________
+.vscode/
+*.code-workspace
+.idea/
