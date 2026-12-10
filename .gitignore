@@ -2,7 +2,7 @@
 Plan Phase/
 
 # __ Large dataset files ______________________________________________________
-Dataset/
+data/
 
 # __ Python / Jupyter artifacts _______________________________________________
 __pycache__/
