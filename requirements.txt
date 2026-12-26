@@ -1,12 +1,10 @@
-# Python 3.14: torch-geometric 2.8.1 breaks on 3.15. Install: pip install -r requirements.txt
+igraph==1.0.0
 ipykernel==7.4.0
 matplotlib==3.11.2
-# 3.6.1, not 3.7: networkx 3.7 changed Louvain, so the seeded run no longer finds
-# the 315 communities the notebook describes.
-networkx==3.6.1
 numpy==2.5.5
 pandas==3.1.2
 scikit-learn==1.10.0
 scipy==1.18.1
+# torch-geometric 2.8.1 can't be imported with torch 2.16
 torch==2.15.0
 torch-geometric==2.8.1

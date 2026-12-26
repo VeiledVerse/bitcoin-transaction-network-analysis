@@ -1,29 +1,9 @@
-# Bitcoin transaction network analysis
+# Guilty by Association: Finding Illicit Transactions in the Bitcoin Network
 
-Does a transaction's place in the flow of funds say whether it's illicit, and can a graph neural network use that? A network-science study of the Elliptic dataset: 203,769 Bitcoin transactions, 234,355 payment edges, about 2% labelled illicit.
+This project looks for illicit Bitcoin transactions by the company they keep. I took 203,769 transactions and the payments between them. Around an illicit one, 54% of the known neighbours are illicit too. Around a legal one, it's 2.4%.
 
-## Findings
+![Two groups of transactions. Left, a star: 32 of its 35 labelled transactions are illicit. Right, a line of 183 transactions, all illicit, with 16 licit ones beside it.](figures/illicit-communities.png)
 
-- **Alone, illicit transactions look ordinary.** Their degree and centrality are slightly *lower* than licit ones.
-- **In groups, they stand out.** Louvain finds 315 communities, some up to ~98% illicit: about 10 times the base rate.
-- **The graph is a poor fit for message passing.** Density 5.6e-6, 49 disconnected components (one per time step), no cycles, mean degree 1.15.
-- **So the graph model loses.** A 2-layer GCN reaches F1 0.46; a random forest on the node features alone reaches 0.81 on the same split. This reproduces the ordering Weber et al. (2019) report.
+Then I trained models on the past and tested them on the future. A random forest caught 72% of the known illicit transactions, and 9 in 10 of its alarms were right. A graph neural network, built to use the payments, did worse. After a dark market closed, the forest caught only 3 of 169.
 
-## What's here
-
-`code/elliptic_bitcoin_network_analysis.ipynb` holds the whole analysis, with its outputs saved.
-
-## Run it
-
-1. Download the [Elliptic Data Set](https://www.kaggle.com/datasets/ellipticco/elliptic-data-set) from Kaggle (free account needed) and unzip it into `data/`, so the three CSVs end up in `data/elliptic_bitcoin_dataset/`. It's about 700 MB, and git ignores it.
-2. Python 3.14 (torch-geometric 2.8.1 doesn't work on 3.15 yet):
-
-   ```
-   python -m venv .venv
-   .venv\Scripts\activate          # macOS/Linux: source .venv/bin/activate
-   pip install -r requirements.txt
-   ```
-
-3. Open the notebook in Jupyter or VS Code and run all cells. It takes about 4 minutes on a CPU.
-
-networkx stays at 3.6.1 on purpose: 3.7 changed Louvain, and the seeded run no longer finds the 315 communities described here.
+The [notebook](code/elliptic_bitcoin_network_analysis.ipynb) has the whole analysis. To run it, put the Elliptic Data Set from Kaggle in `data/elliptic_bitcoin_dataset/` and install `requirements.txt` with Python 3.14.
